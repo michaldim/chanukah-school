@@ -1,38 +1,477 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+.festival-page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background-color: #061a52;
+  background-image: url('./assets/festival-hero-desktop.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.festival-page__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(3, 18, 73, 0.06) 0%,
+    rgba(3, 15, 55, 0.1) 34%,
+    rgba(2, 10, 38, 0.2) 100%
+  );
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.hero {
+  width: min(94vw, 1100px);
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  padding: clamp(2rem, 6vw, 5rem) 1rem;
+  padding-top: clamp(8rem, 18vh, 11rem);
+}
+
+.interactive-title {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.16em 0.54em;
+  margin: 0;
+  color: #fff5bf;
+  font-family: Arial, 'Noto Sans Hebrew', sans-serif;
+  font-size: clamp(3.25rem, 8.5vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-shadow:
+    0 0 0.08em rgba(255, 255, 255, 0.95),
+    0 0 0.22em rgba(255, 199, 72, 0.9),
+    0 0.08em 0.04em rgba(70, 24, 0, 0.72),
+    0 0.12em 0.35em rgba(0, 0, 0, 0.6);
 }
 
-.App-link {
-  color: #61dafb;
+.interactive-title__word {
+  display: inline-flex;
+  direction: rtl;
+  white-space: nowrap;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.interactive-title__group {
+  display: contents;
+}
+
+.interactive-title__desktop-break {
+  flex-basis: 100%;
+  width: 0;
+  height: 0;
+}
+
+.title-hint {
+  margin: clamp(0.75rem, 2.5vh, 1.4rem) 0 0;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  color: #fff8d6;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0.12rem 0.5rem rgba(0, 0, 0, 0.75);
+  background: rgba(3, 18, 68, 0.42);
+  backdrop-filter: blur(4px);
+  animation: title-hint-appearance 5.3s ease both;
+  animation-delay: 1.85s;
+}
+
+@keyframes title-hint-appearance {
+  0% {
+    opacity: 0;
+    transform: translateY(0.55rem) scale(0.97);
   }
-  to {
-    transform: rotate(360deg);
+
+  12%,
+  76% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-0.3rem) scale(0.99);
+  }
+}
+
+.letter-button {
+  appearance: none;
+  border: 2px solid transparent;
+  border-radius: 0.18em;
+  padding: 0 0.035em 0.06em;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-shadow: inherit;
+  background: transparent;
+  cursor: pointer;
+  animation: letter-welcome-glow 620ms ease-out both;
+  animation-delay: var(--letter-delay);
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease,
+    filter 160ms ease;
+}
+
+.letter-button:hover {
+  color: #ffffff;
+  background: rgba(255, 203, 77, 0.14);
+  filter: brightness(1.15);
+  transform: translateY(-0.06em) scale(1.07);
+}
+
+.letter-button:focus-visible {
+  color: #ffffff;
+  border-color: #fff4a3;
+  outline: 4px solid rgba(17, 75, 160, 0.95);
+  outline-offset: 3px;
+  background: rgba(255, 203, 77, 0.2);
+  transform: translateY(-0.04em) scale(1.05);
+}
+
+.letter-button:active {
+  color: #ffffff;
+  background: rgba(255, 203, 77, 0.24);
+  filter: brightness(1.2) drop-shadow(0 0 0.16em rgba(255, 220, 111, 0.95));
+  transform: translateY(-0.04em) scale(1.1);
+}
+
+@keyframes letter-welcome-glow {
+  0%,
+  100% {
+    color: #fff5bf;
+    background: transparent;
+    filter: none;
+    transform: translateY(0) scale(1);
+  }
+
+  45% {
+    color: #ffffff;
+    background: rgba(255, 203, 77, 0.2);
+    filter: brightness(1.25) drop-shadow(0 0 0.22em rgba(255, 220, 111, 1));
+    transform: translateY(-0.08em) scale(1.12);
+  }
+}
+
+.game-placeholder {
+  appearance: none;
+  margin: 0;
+  border: 1px solid rgba(255, 237, 167, 0.58);
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  color: #fff8dc;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  text-align: center;
+  background: rgba(3, 18, 68, 0.78);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.game-placeholder:hover {
+  background: rgba(8, 35, 103, 0.88);
+}
+
+.game-placeholder:focus-visible {
+  outline: 3px solid #fff4a3;
+  outline-offset: 4px;
+}
+
+.game-page {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: hidden;
+  isolation: isolate;
+  background-color: #061a52;
+  background-image: url('./assets/festival-hero-desktop.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.game-page__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(2, 12, 48, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.game-screen {
+  width: min(94vw, 1100px);
+  min-height: 100svh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 0;
+}
+
+.back-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  direction: ltr;
+  border: 1px solid rgba(255, 240, 171, 0.72);
+  border-radius: 999px;
+  padding: 0.65rem 1.05rem;
+  color: #fff6c9;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: rgba(3, 18, 68, 0.82);
+  box-shadow: 0 0.35rem 1.5rem rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+}
+
+.back-button span:last-child {
+  direction: rtl;
+}
+
+.back-button:hover {
+  color: #ffffff;
+  background: rgba(8, 35, 103, 0.94);
+}
+
+.back-button:focus-visible {
+  outline: 3px solid #fff4a3;
+  outline-offset: 4px;
+}
+
+.game-slot {
+  flex: 1;
+  min-height: min(70vh, 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  border: 2px dashed rgba(255, 235, 154, 0.48);
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+  padding: 1.25rem;
+  background: rgba(3, 18, 68, 0.7);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+.game-component-host {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.student-instructions {
+  width: min(100%, 900px);
+  border: 1px solid rgba(255, 240, 171, 0.34);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  color: #fff9df;
+  background: rgba(2, 13, 52, 0.76);
+  box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.22);
+}
+
+.student-instructions h2 {
+  margin: 0;
+  color: #fff1a6;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.student-instructions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.copy-prompt-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(255, 240, 171, 0.58);
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  color: #fff6c9;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: rgba(13, 48, 118, 0.72);
+  cursor: pointer;
+}
+
+.copy-prompt-button:hover {
+  color: #ffffff;
+  background: rgba(20, 67, 151, 0.92);
+}
+
+.copy-prompt-button:focus-visible {
+  outline: 3px solid #fff4a3;
+  outline-offset: 3px;
+}
+
+.student-instructions p {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.student-prompt {
+  margin: 1.25rem 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.9rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  overflow-x: auto;
+  color: #f7f8ff;
+  font-family: Arial, 'Noto Sans Hebrew', sans-serif;
+  font-size: clamp(0.9rem, 1.7vw, 1rem);
+  line-height: 1.75;
+  text-align: right;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(0, 8, 34, 0.72);
+}
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px), (orientation: portrait) {
+  .festival-page {
+    background-image: url('./assets/festival-hero-mobile.png');
+    background-position: center;
+  }
+
+  .game-page {
+    background-image: url('./assets/festival-hero-mobile.png');
+    background-position: center;
+  }
+
+  .hero {
+    justify-content: flex-start;
+    padding-top: clamp(12rem, 30vh, 20rem);
+    padding-bottom: 42vh;
+  }
+
+  .interactive-title {
+    max-width: 95vw;
+    gap: 0.08em 0.42em;
+    font-size: clamp(2.8rem, 14vw, 5.8rem);
+  }
+
+  .interactive-title__desktop-break {
+    display: none;
+  }
+
+  .game-placeholder {
+    max-width: 88vw;
+    border-radius: 1rem;
+  }
+
+  .title-hint {
+    max-width: 88vw;
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 4.8vw, 1.25rem);
+  }
+
+  .game-screen {
+    width: min(92vw, 700px);
+    gap: 1rem;
+  }
+
+  .game-slot {
+    min-height: 72vh;
+    padding: 1rem;
+  }
+
+  .student-instructions {
+    padding: 1rem;
+  }
+
+  .student-instructions__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-prompt {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .student-instructions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .student-instructions__header {
+    display: contents;
+  }
+
+  .student-instructions h2 {
+    order: 1;
+    margin-bottom: 0.55rem;
+  }
+
+  .student-instructions p {
+    order: 2;
+  }
+
+  .copy-prompt-button {
+    order: 3;
+    align-self: flex-start;
+    margin-top: 1rem;
+  }
+
+  .student-prompt {
+    order: 4;
+    margin-top: 0.65rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero {
+    padding-top: clamp(10rem, 26vh, 15rem);
+  }
+
+  .interactive-title {
+    font-size: clamp(3.7rem, 18.5vw, 5.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-button {
+    animation: none;
+    transition: none;
+  }
+
+  .title-hint {
+    animation: none;
   }
 }
